@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section id="rules-page" class="rules" data-user-wallet-id="{{ wallet_id }}">
+  <div class="toolbar">
+    <a href="/" class="btn btn--ghost">← Back to Dashboard</a>
+    <div class="spacer"></div>
+    <input id="token-search" class="input" placeholder="Search token by symbol, name or contract…" style="max-width:620px">
+    <button id="btn-deselect-all" class="btn btn--muted">Deselect all</button>
+    <button id="btn-enable-all" class="btn btn--muted">Enable all tokens</button>
+    <button id="btn-save-all" class="btn btn--primary">Save Changes</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Direction</th>
+          <th>Min amount<br><span class="muted">(minimum to notify)</span></th>
+          <th>Enabled</th>
+        </tr>
+      </thead>
+      <tbody id="rules-tbody"></tbody>
+    </table>
+  </div>
+</section>
+<script src="/static/rules-extra.js" defer></script>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid-2">
+  <!-- Left: Add New Wallet -->
+  <section class="card">
+    <h3 class="card-title">Add New Wallet</h3>
+    <p class="card-sub">Configure a new wallet for tracking</p>
+
+    <form id="form-add-wallet" class="form">
+      <label class="field">
+        <span>Wallet Address</span>
+        <input class="input" name="address" placeholder="0x..." required />
+      </label>
+      <label class="field">
+        <span>Wallet Name</span>
+        <input class="input" name="name" placeholder="My Trading Wallet" />
+      </label>
+      <label class="field-inline">
+        <span class="switch">
+          <input type="checkbox" name="enabled" checked />
+          <span class="track"></span>
+        </span>
+        <span class="sw-text">Enabled</span>
+      </label>
+      <button class="btn btn-primary wide" type="submit">+ Add Wallet</button>
+    </form>
+  </section>
+
+  <!-- Right: Tracking Overview -->
+  <section class="card">
+    <h3 class="card-title">Tracking Overview</h3>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Active Wallets</div>
+        <div class="stat-value" id="stat-active">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Total Wallets</div>
+        <div class="stat-value" id="stat-total">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Unique Tokens</div>
+        <div class="stat-value" id="stat-unique">—</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Tracked wallets table -->
+<section class="card" style="margin-top:20px">
+  <h3 class="card-title">Tracked Wallets</h3>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="w420">Address</th>
+          <th>Label</th>
+          <th>Status</th>
+          <th class="right">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="wallets-tbody"></tbody>
+    </table>
+  </div>
+  <div id="wallets-empty" class="empty">No wallets yet.</div>
+
+  <!-- Row template (used by app.js) -->
+  <template id="tpl-wallet-row">
+    <tr>
+      <td class="addr mono"></td>
+      <td class="name"></td>
+      <td><span class="badge status">Paused</span></td>
+      <td class="right">
+        <button class="btn btn-rules">Rules</button>
+        <button class="btn btn-toggle">Pause</button>
+        <button class="btn danger btn-del">Delete</button>
+      </td>
+    </tr>
+  </template>
+</section>
+
+<!-- Next step note -->
+<section class="note" style="margin-top:20px">
+  <strong>💡 Next step</strong><br>
+  Go to <em>Rules</em> and select the tokens for which you want to receive notifications.
+  After choosing, click <em>Save</em> at the top right to apply your preferences.
+</section>
+{% endblock %}

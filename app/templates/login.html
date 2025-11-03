@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login · PulseNotifier{% endblock %}
+{% block content %}
+<div class="under-topbar center-viewport">
+  <section id="login-page" class="card">
+    <h2 class="card-title">Welcome back</h2>
+    <p class="card-sub">Paste the one-time code you received via Telegram (<code>/login</code>).</p>
+
+    <form id="form-login" class="form">
+      <label class="field">
+        <span>Login code</span>
+        <input class="input lg" name="code" placeholder="8-character code" maxlength="12" required />
+      </label>
+      <button class="btn btn-primary wide" type="submit">Login</button>
+    </form>
+
+    <p class="muted" style="margin-top:10px">Codes are single-use and expire in a few minutes.</p>
+    <div id="login-status" class="muted" style="margin-top:8px"></div>
+  </section>
+</div>
+{% endblock %}
